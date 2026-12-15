@@ -17,7 +17,8 @@ Pod::Spec.new do |s|
   s.default_subspec = 'Core'
   
   s.subspec 'Core' do |core|
-    core.source_files = 'HJCache/Core/*.{h,m}'
+    core.source_files = 'HJCache/Core/*.{h,m}', 'HJCache/PrivateHeaders/*.h'
+    core.private_header_files = 'HJCache/PrivateHeaders/*.h'
   end
   
   s.subspec 'Default' do |default|
@@ -29,6 +30,6 @@ Pod::Spec.new do |s|
   s.subspec 'SDBridge' do |sdbridge|
     sdbridge.source_files = 'HJCache/SDBridge/*.{h,m}'
     sdbridge.dependency 'HJCache/Core'
-    sdbridge.dependency 'SDWebImage'
+    sdbridge.dependency 'SDWebImage', '~> 5.1' # the same minimum as Package.swift (from: 5.1.0)
   end
 end
